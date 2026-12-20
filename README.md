@@ -34,12 +34,14 @@ update-dotfiles       # 更新
 
 ログインシェルの変更は OS 側の作業で、dotfiles のコマンドでは行わない。
 
-NixOS / NixOS-WSL では、システムの構成（`nixos-config`）に書いて `nixos-rebuild switch` する。
+NixOS / NixOS-WSL では、システムの構成ファイル（既定は `/etc/nixos/configuration.nix`。flake で管理している場合はその `nixosConfigurations`）の `{ ... }` の中に書き、`sudo nixos-rebuild switch` する。
 
 ```nix
 programs.zsh.enable = true;
 users.users.<ユーザー名>.shell = pkgs.zsh;
 ```
+
+どのファイルが使われているかは `echo $NIX_PATH` の `nixos-config=` で確かめられる。
 
 その他の Linux / macOS では、zsh のパスを `/etc/shells` に追加してから `chsh` する。
 
