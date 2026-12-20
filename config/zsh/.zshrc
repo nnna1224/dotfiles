@@ -35,3 +35,12 @@ eval "$(sheldon source)"
 eval "$(starship init zsh)"
 
 eval "$(direnv hook zsh)"
+
+
+# WSLの場合の設定
+# WSL が足す Windows の PATH（/mnt/c など）を外す。
+# 9P 越しの検索が遅く、zsh-syntax-highlighting がキー入力ごとに止まるため
+if [[ -n $WSL_DISTRO_NAME ]]; then
+    path=(${path:#/mnt/[a-z]/*})
+fi
+
