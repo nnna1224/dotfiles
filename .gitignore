@@ -1,0 +1,16 @@
+# Nix build outputs
+result
+result-*
+
+# Editor / OS
+*.swp
+*~
+.DS_Store
+
+# Home Manager backups created by `-b dotfiles-backup`
+*.dotfiles-backup
+
+# Secrets (never commit)
+.env
+*.pem
+*.key
