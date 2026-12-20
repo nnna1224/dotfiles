@@ -38,16 +38,31 @@ in
     fd # Telescope find_files
     lazygit # <leader>gg
     yazi # yazi.nvim
+
+    # シェル（config/zsh が読み込むもの）
+    zsh
+    sheldon
+    fzf # fzf-tab
+    starship
+    direnv
+    nix-direnv
+    eza
+    bat
   ];
 
   # ~/.config 配下へのライブリンク
   xdg.configFile = {
     "git".source = link "${dotfilesDir}/config/git";
     "nvim".source = link "${dotfilesDir}/config/nvim";
+    "sheldon".source = link "${dotfilesDir}/config/sheldon";
+    "starship.toml".source = link "${dotfilesDir}/config/starship.toml";
+    "direnv".source = link "${dotfilesDir}/config/direnv";
   };
 
   # $HOME 直下・~/.local/bin へのライブリンク
   home.file = {
+    ".zshrc".source = link "${dotfilesDir}/config/zsh/.zshrc";
+    ".zsh_aliases".source = link "${dotfilesDir}/config/zsh/.zsh_aliases";
     ".local/bin/update-dotfiles".source = link "${dotfilesDir}/bin/update-dotfiles";
     ".local/bin/uninstall-dotfiles".source = link "${dotfilesDir}/bin/uninstall-dotfiles";
   } // skillLinks;

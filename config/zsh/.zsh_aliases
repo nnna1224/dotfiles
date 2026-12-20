@@ -1,0 +1,9 @@
+alias ls='eza --icons --group-directories-first'
+alias tree='eza --tree --level=2 --icons'
+
+# Debian / Ubuntu では bat が batcat という名前で入る
+if (( $+commands[batcat] )); then
+    alias cat='batcat'
+else
+    alias cat='bat'
+fi

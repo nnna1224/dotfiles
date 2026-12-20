@@ -20,3 +20,23 @@ sh bin/bootstrap      # 初回
 update-dotfiles       # 更新
 ```
 
+## デフォルトシェルを zsh にする
+
+ログインシェルの変更は OS 側の作業で、dotfiles のコマンドでは行わない。
+
+NixOS / NixOS-WSL では、システムの構成（`nixos-config`）に書いて `nixos-rebuild switch` する。
+
+```nix
+programs.zsh.enable = true;
+users.users.<ユーザー名>.shell = pkgs.zsh;
+```
+
+その他の Linux / macOS では、zsh のパスを `/etc/shells` に追加してから `chsh` する。
+
+```sh
+command -v zsh | sudo tee -a /etc/shells
+chsh -s "$(command -v zsh)"
+```
+
+プロンプトのアイコン表示には、端末側で Nerd Font を設定する。
+
