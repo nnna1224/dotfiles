@@ -18,7 +18,7 @@ dotfiles/
 Nix が使える環境で実行する。git は一時的に用意されるので、事前の導入は不要。
 
 ```sh
-nix --extra-experimental-features "nix-command flakes" shell nixpkgs#git -c sh -c 'git clone https://github.com/USERNAME/dotfiles.git "$HOME/dotfiles" && sh "$HOME/dotfiles/bin/bootstrap"'
+nix --extra-experimental-features "nix-command flakes" shell nixpkgs#git -c sh -c 'git clone https://github.com/nnna1224/dotfiles.git "$HOME/dotfiles" && sh "$HOME/dotfiles/bin/bootstrap"'
 ```
 
 push する場合は、導入後に `gh auth login` と `gh auth setup-git` を実行する。
