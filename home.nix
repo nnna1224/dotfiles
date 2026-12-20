@@ -31,11 +31,19 @@ in
     openssh
     neovim
     claude-code
+
+    # config/nvim が呼ぶ外部コマンド
+    gcc # nvim-treesitter のパーサーのコンパイル
+    ripgrep # Telescope live_grep
+    fd # Telescope find_files
+    lazygit # <leader>gg
+    yazi # yazi.nvim
   ];
 
   # ~/.config 配下へのライブリンク
   xdg.configFile = {
     "git".source = link "${dotfilesDir}/config/git";
+    "nvim".source = link "${dotfilesDir}/config/nvim";
   };
 
   # $HOME 直下・~/.local/bin へのライブリンク
