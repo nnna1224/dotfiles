@@ -109,6 +109,9 @@ return {
                 follow_current_file = { enabled = true },
                 use_libuv_file_watcher = true,
                 hijack_netrw_behavior = "disabled",
+                filtered_items = {
+                    hide_dotfiles = false,
+                },
             },
             window = {
                 width = 30,
