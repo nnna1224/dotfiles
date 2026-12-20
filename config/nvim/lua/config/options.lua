@@ -17,6 +17,8 @@ if vim.fn.has("win32") == 1 then
     vim.opt.shellpipe = '2>&1 | %{ "$_" } | Tee-Object %s; exit $LastExitCode'
     vim.opt.shellquote = ""
     vim.opt.shellxquote = ""
+elseif vim.fn.executable("zsh") == 1 then
+    vim.opt.shell = vim.fn.exepath("zsh")
 end
 
 vim.opt.clipboard = "unnamedplus"
