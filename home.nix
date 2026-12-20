@@ -48,6 +48,9 @@ in
     nix-direnv
     eza
     bat
+
+    # 単体で使うコマンド
+    ouch
   ];
 
   # ~/.config 配下へのライブリンク
