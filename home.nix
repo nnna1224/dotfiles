@@ -57,6 +57,7 @@ in
     "sheldon".source = link "${dotfilesDir}/config/sheldon";
     "starship.toml".source = link "${dotfilesDir}/config/starship.toml";
     "direnv".source = link "${dotfilesDir}/config/direnv";
+    "nix".source = link "${dotfilesDir}/config/nix";
   };
 
   # $HOME 直下・~/.local/bin へのライブリンク
