@@ -187,4 +187,13 @@ return {
             },
         },
     },
+
+    -- Scrollbar（Gitの変更位置・診断・検索結果を表示）
+    {
+        "lewis6991/satellite.nvim",
+
+        event = { "BufReadPost", "BufNewFile" },
+
+        opts = {},
+    },
 }
