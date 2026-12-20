@@ -2,13 +2,8 @@
 result
 result-*
 
-# Editor / OS
-*.swp
-*~
+# macOS
 .DS_Store
-
-# Home Manager backups created by `-b dotfiles-backup`
-*.dotfiles-backup
 
 # Secrets (never commit)
 .env

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+# 実体（リンクを辿った先）の場所から dotfiles の位置を求める
+self=$0
+while [ -L "$self" ]; do
+    target=$(readlink "$self")
+    case $target in
+        /*) self=$target ;;
+        *) self=$(dirname "$self")/$target ;;
+    esac
+done
+. "$(dirname "$self")/lib.sh"
+
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Uncommitted changes exist. Commit or stash them first." >&2
+    exit 1
+fi
+
+# リモート未設定の間はローカルの内容をそのまま適用する
+if git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+    git pull --ff-only
+else
+    echo "No upstream branch; skipping pull."
+fi
+
+home-manager switch --impure --flake .#default
+
+echo "Update completed."

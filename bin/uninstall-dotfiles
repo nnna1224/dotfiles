@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+# 実体（リンクを辿った先）の場所から dotfiles の位置を求める
+self=$0
+while [ -L "$self" ]; do
+    target=$(readlink "$self")
+    case $target in
+        /*) self=$target ;;
+        *) self=$(dirname "$self")/$target ;;
+    esac
+done
+. "$(dirname "$self")/lib.sh"
+
+echo "This removes ALL standalone Home Manager-managed files,"
+echo "packages and generations for this user."
+echo "The dotfiles repository and personal settings will remain."
+printf "Type UNINSTALL to continue: "
+IFS= read -r answer
+[ "$answer" = UNINSTALL ] || { echo "Cancelled."; exit 0; }
+
+# uninstall は --flake を付けると現在の構成を再適用してしまうため、
+# flake を使わず、lock 済みの nixpkgs だけを渡して空の構成に切り替える
+nixpkgs=$(nix eval --raw --impure --expr \
+    "(builtins.getFlake (toString ./.)).inputs.nixpkgs.outPath")
+home-manager -I nixpkgs="$nixpkgs" uninstall

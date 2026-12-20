@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+# 実体（リンクを辿った先）の場所から dotfiles の位置を求める
+self=$0
+while [ -L "$self" ]; do
+    target=$(readlink "$self")
+    case $target in
+        /*) self=$target ;;
+        *) self=$(dirname "$self")/$target ;;
+    esac
+done
+. "$(dirname "$self")/lib.sh"
+
+nix run --inputs-from . home-manager -- \
+    switch --impure --flake .#default -b dotfiles-backup
+
+if ! git config --global --get user.name >/dev/null 2>&1; then
+    printf "Git username: "
+    IFS= read -r name
+    [ -n "$name" ] || exit 1
+    git config --file "$HOME/.gitconfig" user.name "$name"
+fi
+
+if ! git config --global --get user.email >/dev/null 2>&1; then
+    printf "Git email: "
+    IFS= read -r email
+    [ -n "$email" ] || exit 1
+    git config --file "$HOME/.gitconfig" user.email "$email"
+fi
+
+echo "Bootstrap completed. Reopen your shell if needed."

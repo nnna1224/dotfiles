@@ -10,13 +10,13 @@ dotfiles/
 ├── flake.nix      # homeConfigurations.default（USER / HOME を --impure で取得）
 ├── home.nix       # パッケージとリンク定義
 ├── bin/           # bootstrap / update-dotfiles / uninstall-dotfiles
-└── config/        # 各アプリのネイティブ設定（nvim, skills は Submodule）
+└── config/        # 各アプリのネイティブ設定
 ```
 
 ## 適用
 
 ```sh
-home-manager switch --impure --flake "$HOME/dotfiles#default"
+sh bin/bootstrap      # 初回
+update-dotfiles       # 更新
 ```
 
-新規ファイルは `git add` してから Flake に含まれる。
