@@ -28,6 +28,7 @@ in
 
   home.packages = with pkgs; [
     git
+    gh
     openssh
     neovim
     claude-code
