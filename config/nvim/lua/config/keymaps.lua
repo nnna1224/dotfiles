@@ -59,10 +59,10 @@ map(
     { noremap = true, silent = true, desc = "右のウィンドウへ" }
 )
 
--- Terminal mode
+-- Terminal mode: a single <Esc> goes to the program, a double one leaves.
 map(
     "t",
-    "<Esc>",
+    "<Esc><Esc>",
     "<C-\\><C-n>",
     { noremap = true, silent = true }
 )

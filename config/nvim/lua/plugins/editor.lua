@@ -159,6 +159,15 @@ return {
                 close_on_exit = true,
                 hidden = true,
                 display_name = "Lazygit",
+                -- Send <Esc> to lazygit at once instead of waiting for <Esc><Esc>.
+                on_open = function(term)
+                    vim.keymap.set(
+                        "t",
+                        "<Esc>",
+                        "<Esc>",
+                        { buffer = term.bufnr, nowait = true }
+                    )
+                end,
             })
 
             vim.api.nvim_create_user_command("LazyGit", function()
