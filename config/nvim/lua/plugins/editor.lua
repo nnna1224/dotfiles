@@ -24,6 +24,19 @@ local function replace_current_buffer_with_empty()
     vim.api.nvim_buf_delete(previous, { force = true })
 end
 
+--- diffview の画面が開いていれば閉じ、なければ command で開く関数を返す。
+---@param command string 開くときに実行する Ex コマンド
+---@return function toggle キーに割り当てる関数
+local function toggle_diffview(command)
+    return function()
+        if require("diffview.lib").get_current_view() then
+            vim.cmd("DiffviewClose")
+        else
+            vim.cmd(command)
+        end
+    end
+end
+
 return {
     -- File explorer
     {
@@ -115,6 +128,12 @@ return {
             },
             window = {
                 width = 30,
+                mappings = {
+                    ["<leader>gs"] = {
+                        "git_toggle_file_stage",
+                        desc = "ファイルを stage / unstage",
+                    },
+                },
             },
         },
 
@@ -399,11 +418,67 @@ return {
 
         lazy = false,
 
+        keys = {
+            {
+                "<leader>gs",
+                function()
+                    require("gitsigns").stage_hunk()
+                end,
+                desc = "hunk を stage / unstage",
+            },
+        },
+
         opts = {
             attach_to_untracked = true,
             watch_gitdir = {
                 follow_files = true,
             },
         },
+    },
+
+    -- Git diff and file history views
+    {
+        "sindrets/diffview.nvim",
+
+        cmd = {
+            "DiffviewOpen",
+            "DiffviewClose",
+            "DiffviewFileHistory",
+        },
+
+        keys = {
+            {
+                "<leader>gd",
+                toggle_diffview("DiffviewOpen"),
+                desc = "差分ビューを開閉",
+            },
+            {
+                "<leader>gh",
+                toggle_diffview("DiffviewFileHistory %"),
+                desc = "ファイルの履歴を開閉",
+            },
+            {
+                "<leader>gH",
+                toggle_diffview("DiffviewFileHistory"),
+                desc = "ブランチの履歴を開閉",
+            },
+        },
+
+        opts = function()
+            local actions = require("diffview.actions")
+
+            return {
+                keymaps = {
+                    file_panel = {
+                        {
+                            "n",
+                            "<leader>gs",
+                            actions.toggle_stage_entry,
+                            { desc = "ファイルを stage / unstage" },
+                        },
+                    },
+                },
+            }
+        end,
     },
 }
