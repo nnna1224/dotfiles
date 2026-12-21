@@ -37,7 +37,7 @@ vim.opt.relativenumber = true
 
 vim.opt.showcmd = false
 vim.opt.showmatch = true
-vim.opt.laststatus = 2
+vim.opt.laststatus = 3
 
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4

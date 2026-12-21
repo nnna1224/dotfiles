@@ -41,6 +41,8 @@ return {
         opts = {
             options = {
                 theme = "auto",
+                -- ウィンドウごとに分けず、画面下部に 1 本だけ表示する
+                globalstatus = true,
             },
         },
     },
@@ -71,6 +73,14 @@ return {
         opts = {
             options = {
                 diagnostics = "nvim_lsp",
+                -- ファイルツリーの上にはバッファを表示しない
+                offsets = {
+                    {
+                        filetype = "neo-tree",
+                        text = "",
+                        separator = true,
+                    },
+                },
             },
         },
     },
