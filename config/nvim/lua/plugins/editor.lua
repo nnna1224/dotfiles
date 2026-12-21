@@ -468,6 +468,12 @@ return {
             local actions = require("diffview.actions")
 
             return {
+                hooks = {
+                    -- 差分のない行を折りたたまず、ファイル全体を表示する
+                    diff_buf_win_enter = function(_, winid)
+                        vim.wo[winid].foldenable = false
+                    end,
+                },
                 keymaps = {
                     file_panel = {
                         {
