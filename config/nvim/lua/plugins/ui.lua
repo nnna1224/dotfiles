@@ -198,12 +198,32 @@ return {
         },
     },
 
-    -- Scrollbar（Gitの変更位置・診断・検索結果を表示）
+    -- Minimap（ファイル全体のどこに Git の差分・診断があるかを示す）
     {
-        "lewis6991/satellite.nvim",
+        "Isrothy/neominimap.nvim",
 
-        event = { "BufReadPost", "BufNewFile" },
+        lazy = false,
 
-        opts = {},
+        keys = {
+            {
+                "<leader>M",
+                "<cmd>Neominimap Toggle<CR>",
+                desc = "ミニマップの表示切替",
+            },
+        },
+
+        init = function()
+            vim.g.neominimap = {
+                -- 本文に重ならないよう、浮動窓ではなく分割した窓に表示する
+                layout = "split",
+                split = {
+                    minimap_width = 10,
+                    fix_width = true,
+                    close_if_last_window = true,
+                },
+                -- ミニマップ上の位置を、ファイル全体に対する割合で決める
+                current_line_position = "percent",
+            }
+        end,
     },
 }
