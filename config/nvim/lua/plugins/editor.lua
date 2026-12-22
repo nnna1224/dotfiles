@@ -137,6 +137,25 @@ return {
             },
         },
 
+        config = function(_, opts)
+            require("neo-tree").setup(opts)
+
+            -- Git の外部操作（gitsigns・lazygit・別のターミナル）でも git 状態を即座に反映する
+            local group = vim.api.nvim_create_augroup("NeoTreeGitRefresh", {})
+            local refresh = function()
+                require("neo-tree.events").fire_event("git_event")
+            end
+
+            vim.api.nvim_create_autocmd(
+                { "FocusGained", "TermLeave", "TermClose" },
+                { group = group, callback = refresh }
+            )
+            vim.api.nvim_create_autocmd(
+                "User",
+                { group = group, pattern = "GitSignsUpdate", callback = refresh }
+            )
+        end,
+
         keys = {
             {
                 "<leader>p",
