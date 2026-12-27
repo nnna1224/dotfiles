@@ -27,4 +27,4 @@ description: 開発で従う原則を選ぶ・確認する・変更するとき�
 ## ユーザーが直接呼んだ場合
 1. `AGENTS.md` の全工程の採用状況を一覧で示す。
 2. 変更したい工程を聞く。
-3. その工程スキル（`dev-1-requirements` / `dev-2-architecture` / `dev-3-coding` / `dev-4-testing` / `dev-5-docs`）の「原則一覧」を読み、上の「記録がある場合」の 3 以降と同じ手順で選び直してもらう。
+3. その工程スキル（全体の流れは `dev-workflow`、各工程は `dev-1-requirements` / `dev-2-architecture` / `dev-3-coding` / `dev-4-testing` / `dev-5-docs`）の「原則一覧」を読み、上の「記録がある場合」の 3 以降と同じ手順で選び直してもらう。
