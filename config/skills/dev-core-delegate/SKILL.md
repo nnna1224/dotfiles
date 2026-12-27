@@ -37,8 +37,9 @@ user-invocable: false
 1. 使えるか確かめる：`command -v codex` と `codex login status` がどちらも成功すること。
 2. 引き継ぎ書をリポジトリの外の一時ファイルに書き、標準入力で渡して起動する。
    ```sh
-   codex exec --sandbox workspace-write -C <リポジトリのルート> -o <報告の一時ファイル> - < <引き継ぎ書の一時ファイル>
+   codex exec -m gpt-6-luna -c model_reasoning_effort=high --sandbox workspace-write -C <リポジトリのルート> -o <報告の一時ファイル> - < <引き継ぎ書の一時ファイル>
    ```
+   - モデルと推論の強さは、`~/.codex/config.toml` によらずここで固定する。
    - 書き込めるのは作業ディレクトリだけで、ネットワークは使えない。承認は求めない（非対話）。
    - Git リポジトリの外で作業するときは `--skip-git-repo-check` を加える。
    - 並行させるのは、変更するファイルが重ならない単位だけにする。Bash のバックグラウンド実行で起動し、終了の通知を待つ。
