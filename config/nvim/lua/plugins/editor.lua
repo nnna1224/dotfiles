@@ -332,14 +332,14 @@ return {
     {
         "nvim-treesitter/nvim-treesitter",
 
-        -- The main branch requires Neovim 0.12+.
-        branch = "master",
+        -- The master branch supports only Neovim 0.10/0.11.
+        branch = "main",
         build = ":TSUpdate",
 
         lazy = false,
 
-        opts = {
-            ensure_installed = {
+        config = function()
+            require("nvim-treesitter").install({
                 "bash",
                 "html",
                 "json",
@@ -348,16 +348,14 @@ return {
                 "powershell",
                 "regex",
                 "yaml",
-            },
+            })
 
-            highlight = {
-                enable = true,
-            },
-        },
-
-        config = function(_, opts)
-            require("nvim-treesitter.configs")
-                .setup(opts)
+            -- Highlight every filetype that has a parser.
+            vim.api.nvim_create_autocmd("FileType", {
+                callback = function(args)
+                    pcall(vim.treesitter.start, args.buf)
+                end,
+            })
         end,
     },
 

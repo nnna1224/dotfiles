@@ -35,6 +35,7 @@ in
 
     # config/nvim が呼ぶ外部コマンド
     gcc # nvim-treesitter のパーサーのコンパイル
+    tree-sitter # nvim-treesitter（main ブランチ）のパーサーの生成
     ripgrep # Telescope live_grep
     fd # Telescope find_files
     lazygit # <leader>gg
