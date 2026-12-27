@@ -30,6 +30,34 @@ sh bin/bootstrap      # 初回
 update-dotfiles       # 更新
 ```
 
+## コーディングエージェント（Claude Code と Codex）
+
+`config/skills` の dev- スキルでは、全体を見る作業（統括・要件・構成・監査・検証）を Claude Code が受け持つ。局所的な作業（実装・修正・簡潔化・テスト・文書）は、Claude Code が `codex exec` で起動した Codex に任せる。振り分けの詳細は `config/skills/dev-core-delegate/SKILL.md` にある。
+
+`claude` と `codex` は `home.nix` で導入される。導入後に、それぞれ一度だけログインする。
+
+```sh
+claude                 # 初回起動時にログインする
+codex login            # ChatGPT のアカウントでログインする（ブラウザが無い環境では codex login --device-auth）
+codex login status     # ログインできたか確かめる
+```
+
+API キーで使う場合は、`codex login` の代わりに `printenv OPENAI_API_KEY | codex login --with-api-key` を実行する。
+
+Claude Code のサンドボックスを有効にしている場合、その中では `codex` が OpenAI に接続できず、Codex 自身のサンドボックスも起動できない。`~/.claude/settings.json` で `codex exec` をサンドボックスの対象から外す。Codex は自分のサンドボックス（`--sandbox workspace-write`）の中で動く。
+
+```json
+{
+  "sandbox": {
+    "excludedCommands": ["codex exec *"]
+  }
+}
+```
+
+除外しても、実行前の許可の確認は通常どおり行われる。毎回の確認を省くには、同じファイルの `permissions.allow` に `"Bash(codex exec *)"` を加える。
+
+Codex が使えないとき（未導入・未ログイン・利用上限など）は、Claude のサブエージェントが代わりに作業し、そのことを報告する。
+
 ## デフォルトシェルを zsh にする
 
 ログインシェルの変更は OS 側の作業で、dotfiles のコマンドでは行わない。

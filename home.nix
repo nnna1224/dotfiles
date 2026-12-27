@@ -32,6 +32,7 @@ in
     openssh
     neovim
     claude-code
+    codex
 
     # config/nvim が呼ぶ外部コマンド
     gcc # nvim-treesitter のパーサーのコンパイル
