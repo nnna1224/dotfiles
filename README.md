@@ -32,7 +32,7 @@ update-dotfiles       # 更新
 
 ## コーディングエージェント（Claude Code と Codex）
 
-`config/skills` の dev- スキルでは、全体を見る作業（統括・要件・構成・監査・検証）を Claude Code が受け持つ。局所的な作業（実装・修正・簡潔化・テスト・文書）は、Claude Code が `codex exec` で起動した Codex に任せる。振り分けの詳細は `config/skills/dev-core-delegate/SKILL.md` にある。
+`config/skills` の dev- スキルでは、全体を見る作業（統括・要件・構成・結合テストと、それらの検証）を Claude Code が受け持つ。単位の中で閉じる作業（実装・修正・単体テスト・簡潔化・文書と、それらの検証）は、Claude Code が `codex exec` で起動した Codex に任せる。担当は各スキルが指定し、任せ方は `config/skills/dev-core-delegate/SKILL.md` にある。
 
 `claude` と `codex` は `home.nix` で導入される。導入後に、それぞれ一度だけログインする。
 
